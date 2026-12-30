@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Career Studio — RolePulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-cool-mist text-text-primary font-body antialiased flex flex-col">
+
+  <!-- Shared App Shell Header -->
+  <header class="bg-midnight-navy text-on-midnight-navy border-b border-navy-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a href="./index.html" class="flex items-center gap-3 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#151B2B" stroke="#293041"/>
+            <path d="M5 17H9.5L12.5 9L16.5 23L20.5 13L23 17H27" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-headline text-title-lg text-on-midnight-navy tracking-tight" data-design-text-token="title-lg">RolePulse</span>
+        </a>
+
+        <nav aria-label="Workspace" class="hidden lg:flex items-center gap-6">
+          <a href="./jobs.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">Role Explorer</a>
+          <a href="./workspace.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">Candidate Workspace</a>
+          <a href="./studio.html" aria-current="page" class="font-label text-label-md text-electric-cyan border-b-2 border-electric-cyan py-5" data-design-text-token="label-md">AI Career Studio</a>
+          <a href="./recruiter.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">Recruiter Command</a>
+          <a href="./admin.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">Admin Console</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded bg-navy-elevated border border-navy-border text-navy-muted hover:text-on-midnight-navy flex items-center justify-center transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-electric-cyan"></span>
+        </button>
+        <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-navy-elevated border border-navy-border">
+          <span class="w-7 h-7 rounded-full bg-electric-cyan text-on-electric-cyan font-mono text-mono-sm flex items-center justify-center">ML</span>
+          <span class="font-label text-label-md text-on-midnight-navy hidden sm:inline" data-design-text-token="label-md">Maya Lin</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-8 flex flex-col gap-6">
+    <!-- Studio Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">AI Career Studio</h1>
+        <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Target Role: <span class="font-title text-title-md text-text-primary">Staff Product Designer — Linearity Labs</span></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1.5 rounded bg-crisp-white border border-border-hairline font-mono text-mono-sm text-text-secondary">Maya_Lin_Staff_2026.pdf</span>
+        <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-electric-cyan text-on-electric-cyan hover:bg-cyan-tint font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+          <span>Upload New Resume</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabbed Workspace -->
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-6">
+      <div role="tablist" aria-label="AI Career Studio tools" class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-md bg-crisp-white border border-border-hairline self-start">
+        <button role="tab" id="tab-ats" aria-selected="true" aria-controls="panel-ats" tabindex="0" onclick="switchStudioTab('ats')" class="studio-tab inline-flex items-center gap-2 px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+          <span data-design-text-token="label-md">Resume ATS Analyzer</span>
+        </button>
+        <button role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" tabindex="-1" onclick="switchStudioTab('skills')" class="studio-tab inline-flex items-center gap-2 px-4 py-2 rounded text-text-secondary hover:text-text-primary font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+          <span data-design-text-token="label-md">Skill Gap &amp; Roadmap</span>
+        </button>
+        <button role="tab" id="tab-letter" aria-selected="false" aria-controls="panel-letter" tabindex="-1" onclick="switchStudioTab('letter')" class="studio-tab inline-flex items-center gap-2 px-4 py-2 rounded text-text-secondary hover:text-text-primary font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_document</span>
+          <span data-design-text-token="label-md">Cover Letter Generator</span>
+        </button>
+        <button role="tab" id="tab-interview" aria-selected="false" aria-controls="panel-interview" tabindex="-1" onclick="switchStudioTab('interview')" class="studio-tab inline-flex items-center gap-2 px-4 py-2 rounded text-text-secondary hover:text-text-primary font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+          <span data-design-text-token="label-md">Interview Question Prep</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Resume ATS Analyzer -->
+      <section role="tabpanel" id="panel-ats" aria-labelledby="tab-ats" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Circular Cyan Score Ring + Breakdown Bars -->
+        <div class="lg:col-span-5 p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Overall ATS Score</h2>
+            <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Strong Fit</span>
+          </div>
+
+          <div class="flex items-center gap-6 py-2">
+            <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+              <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120" aria-label="92 percent ATS score">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#E6F3F7" stroke-width="10"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#06B6D4" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="25.13"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-mono text-headline-lg text-text-primary tabular-nums">92%</span>
+                <span class="font-label text-label-sm text-text-muted">ATS Match</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <p class="font-title text-title-md text-text-primary">Top 8% of applicants</p>
+              <p class="font-body text-body-sm text-text-secondary">Your resume passes all automated parsing checks and matches 14 of 15 core rubric signals.</p>
+            </div>
+          </div>
+
+          <!-- Breakdown Bars -->
+          <div class="flex flex-col gap-4 pt-4 border-t border-border-hairline">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-label text-label-md">
+                <span class="text-text-primary">Keywords</span>
+                <span class="font-mono text-cyan-deep tabular-nums">95%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-cool-mist overflow-hidden">
+                <div class="h-full w-11/12 rounded-full bg-electric-cyan"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-label text-label-md">
+                <span class="text-text-primary">Impact</span>
+                <span class="font-mono text-warning tabular-nums">84%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-cool-mist overflow-hidden">
+                <div class="h-full w-5/6 rounded-full bg-amber"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-label text-label-md">
+                <span class="text-text-primary">Formatting</span>
+                <span class="font-mono text-success tabular-nums">98%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-cool-mist overflow-hidden">
+                <div class="h-full w-full rounded-full bg-emerald"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-label text-label-md">
+                <span class="text-text-primary">Role Fit</span>
+                <span class="font-mono text-cyan-deep tabular-nums">91%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-cool-mist overflow-hidden">
+                <div class="h-full w-11/12 rounded-full bg-electric-cyan"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Actionable Suggestions -->
+        <div class="lg:col-span-7 p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col gap-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Actionable Suggestions</h2>
+            <span class="font-mono text-mono-sm text-text-muted tabular-nums">3 High-Impact Edits</span>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="p-4 rounded bg-cool-mist border border-border-hairline flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Impact • +5% Score</span>
+                <span class="font-mono text-mono-sm text-text-muted">Experience #2</span>
+              </div>
+              <p class="font-title text-title-md text-text-primary">Quantify adoption of your multi-brand token pipeline</p>
+              <p class="font-body text-body-md text-text-secondary">
+                Replace <span class="font-mono text-mono-sm text-text-muted">"Built design tokens for product teams"</span> with <span class="font-mono text-mono-sm text-cyan-deep">"Standardized 140+ semantic design tokens across 6 web apps, cutting UI QA regressions by 38%."</span>
+              </p>
+              <div class="flex justify-end">
+                <button type="button" onclick="applySuggestion(this)" class="px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy hover:bg-navy-elevated font-label text-label-sm cursor-pointer">Apply Fix to Draft</button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded bg-cool-mist border border-border-hairline flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-label text-label-sm">Keywords • +3% Score</span>
+                <span class="font-mono text-mono-sm text-text-muted">Skills Section</span>
+              </div>
+              <p class="font-title text-title-md text-text-primary">Surface "WCAG 2.2 AA" and "Figma Variables" explicitly</p>
+              <p class="font-body text-body-md text-text-secondary">
+                Linearity Labs' rubric weights automated accessibility auditing heavily. Add both exact phrases to your Core Competencies row.
+              </p>
+              <div class="flex justify-end">
+                <button type="button" onclick="applySuggestion(this)" class="px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy hover:bg-navy-elevated font-label text-label-sm cursor-pointer">Apply Fix to Draft</button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded bg-cool-mist border border-border-hairline flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">check_circle</span>
+                <div>
+                  <p class="font-title text-title-md text-text-primary">Single-column ATS layout verified</p>
+                  <p class="font-body text-body-sm text-text-secondary">Zero parsing errors detected across Greenhouse and Lever.</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-success">Passed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Skill Gap & Learning Roadmap -->
+      <section role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" hidden class="p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-md text-text-primary">Skill Gap &amp; Learning Roadmap</h2>
+            <p class="font-body text-body-md text-text-secondary">Targeted competencies to bridge from Senior to Staff Product Designer.</p>
+          </div>
+          <span class="font-mono text-mono-md text-cyan-deep tabular-nums">3 / 5 Completed</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded bg-cool-mist border border-border-hairline flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Gap Identified</span>
+            <h3 class="font-title text-title-md text-text-primary">Automated Visual Regression</h3>
+            <p class="font-body text-body-sm text-text-secondary">Set up Playwright + Storybook CI diffing for token updates.</p>
+            <span class="font-mono text-mono-sm text-cyan-deep mt-2">Est. 4 hours</span>
+          </div>
+          <div class="p-5 rounded bg-cool-mist border border-border-hairline flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-label text-label-sm">In Progress</span>
+            <h3 class="font-title text-title-md text-text-primary">Multi-Brand Theme Governance</h3>
+            <p class="font-body text-body-sm text-text-secondary">W3C Design Tokens format and automated Style Dictionary builds.</p>
+            <span class="font-mono text-mono-sm text-cyan-deep mt-2">65% complete</span>
+          </div>
+          <div class="p-5 rounded bg-cool-mist border border-border-hairline flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+            <h3 class="font-title text-title-md text-text-primary">WCAG 2.2 AA Contrast Audits</h3>
+            <p class="font-body text-body-sm text-text-secondary">Semantic surface/on-surface pairing and keyboard focus flows.</p>
+            <span class="font-mono text-mono-sm text-success mt-2">Completed Dec 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Cover Letter Generator -->
+      <section role="tabpanel" id="panel-letter" aria-labelledby="tab-letter" hidden class="p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-text-primary">Cover Letter Generator</h2>
+          <button type="button" class="px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-md cursor-pointer">Regenerate Draft</button>
+        </div>
+        <div class="p-5 rounded bg-cool-mist border border-border-hairline font-body text-body-md text-text-primary leading-relaxed">
+          Dear Linearity Labs Hiring Team — Over the past six years, I have architected multi-platform design systems that bridge Figma variables and production Tailwind token pipelines. At my current team, standardizing 140+ semantic tokens reduced UI regressions by 38% across six applications. I am excited to bring this systems rigor to Linearity's AI workspace.
+        </div>
+      </section>
+
+      <!-- TAB 4: Interview Question Prep -->
+      <section role="tabpanel" id="panel-interview" aria-labelledby="tab-interview" hidden class="p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-text-primary">Interview Question Prep</h2>
+        <div class="flex flex-col gap-3">
+          <div class="p-4 rounded bg-cool-mist border border-border-hairline">
+            <span class="font-mono text-mono-sm text-cyan-deep">SYSTEMS ARCHITECTURE</span>
+            <p class="font-title text-title-md text-text-primary mt-1">How do you version breaking token changes across 12 independent product squads without stalling releases?</p>
+          </div>
+          <div class="p-4 rounded bg-cool-mist border border-border-hairline">
+            <span class="font-mono text-mono-sm text-cyan-deep">CROSS-FUNCTIONAL</span>
+            <p class="font-title text-title-md text-text-primary mt-1">Tell me about a time engineering pushed back on an accessibility requirement and how you resolved it.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function switchStudioTab(key) {
+      const tabs = ['ats', 'skills', 'letter', 'interview'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const active = t === key;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        panel.hidden = !active;
+        if (active) {
+          btn.classList.add('bg-midnight-navy', 'text-on-midnight-navy');
+          btn.classList.remove('text-text-secondary');
+        } else {
+          btn.classList.remove('bg-midnight-navy', 'text-on-midnight-navy');
+          btn.classList.add('text-text-secondary');
+        }
+      });
+    }
+    function applySuggestion(btn) {
+      btn.textContent = 'Applied to Draft ✓';
+      btn.classList.remove('bg-midnight-navy', 'text-on-midnight-navy');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+      btn.disabled = true;
+    }
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>

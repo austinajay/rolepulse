@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role Explorer — RolePulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-cool-mist text-text-primary font-body antialiased flex flex-col">
+
+  <!-- Shared App Shell Header -->
+  <header class="bg-midnight-navy text-on-midnight-navy border-b border-navy-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a href="./index.html" class="flex items-center gap-3 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#151B2B" stroke="#293041"/>
+            <path d="M5 17H9.5L12.5 9L16.5 23L20.5 13L23 17H27" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-headline text-title-lg text-on-midnight-navy tracking-tight" data-design-text-token="title-lg">RolePulse</span>
+        </a>
+
+        <nav aria-label="Workspace" class="hidden lg:flex items-center gap-6">
+          <a href="./jobs.html" aria-current="page" class="font-label text-label-md text-electric-cyan border-b-2 border-electric-cyan py-5" data-design-text-token="label-md">Role Explorer</a>
+          <a href="./workspace.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">Candidate Workspace</a>
+          <a href="./studio.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">AI Career Studio</a>
+          <a href="./recruiter.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">Recruiter Command</a>
+          <a href="./admin.html" class="font-label text-label-md text-navy-muted hover:text-on-midnight-navy py-5 transition-colors duration-state-change" data-design-text-token="label-md">Admin Console</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded bg-navy-elevated border border-navy-border text-navy-muted hover:text-on-midnight-navy flex items-center justify-center transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-electric-cyan"></span>
+        </button>
+        <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-navy-elevated border border-navy-border">
+          <span class="w-7 h-7 rounded-full bg-electric-cyan text-on-electric-cyan font-mono text-mono-sm flex items-center justify-center">ML</span>
+          <span class="font-label text-label-md text-on-midnight-navy hidden sm:inline" data-design-text-token="label-md">Maya Lin</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-8">
+    <!-- Page Header & Search/Sort Toolbar -->
+    <div class="flex flex-col gap-5 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">Role Explorer</h1>
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Showing <span class="font-mono text-mono-md text-text-primary tabular-nums">1,284</span> active roles ranked by your AI resume profile.</p>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-md bg-crisp-white border border-border-hairline grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-6 flex items-center gap-2.5 px-3 py-2 rounded bg-cool-mist border border-border-hairline">
+          <span class="material-symbols-outlined text-title-md text-text-muted" aria-hidden="true">search</span>
+          <input type="text" aria-label="Filter roles" placeholder="Search by title, company, or skill (e.g. TypeScript, Kubernetes)" class="w-full bg-transparent border-0 p-0 text-text-primary placeholder:text-text-muted font-body text-body-md focus:ring-0">
+        </div>
+        <div class="md:col-span-3 flex items-center gap-2 px-3 py-2 rounded bg-cool-mist border border-border-hairline">
+          <span class="material-symbols-outlined text-title-md text-text-muted" aria-hidden="true">location_on</span>
+          <input type="text" aria-label="Location filter" placeholder="All Locations" class="w-full bg-transparent border-0 p-0 text-text-primary placeholder:text-text-muted font-body text-body-md focus:ring-0">
+        </div>
+        <div class="md:col-span-3 flex items-center justify-end gap-2">
+          <span class="font-label text-label-sm text-text-muted shrink-0" data-design-text-token="label-sm">Sort:</span>
+          <select aria-label="Sort roles" class="w-full rounded bg-cool-mist border border-border-hairline text-text-primary font-label text-label-md py-2 px-3 focus:border-electric-cyan focus:ring-0">
+            <option>Highest ATS Match</option>
+            <option>Highest Compensation</option>
+            <option>Most Recent</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Sidebar + Role Feed Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Sticky Filter Sidebar -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 p-5 rounded-md bg-crisp-white border border-border-hairline flex flex-col gap-6">
+        <div class="flex items-center justify-between pb-3 border-b border-border-hairline">
+          <h2 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Filters</h2>
+          <button type="button" class="font-label text-label-sm text-cyan-deep hover:text-text-primary cursor-pointer" data-design-text-token="label-sm">Reset all</button>
+        </div>
+
+        <!-- Work Mode -->
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-label text-label-md text-text-primary" data-design-text-token="label-md">Work Mode</h3>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2 font-body text-body-md text-text-secondary">
+              <input type="checkbox" checked class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+              Remote
+            </span>
+            <span class="font-mono text-mono-sm text-text-muted tabular-nums">642</span>
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2 font-body text-body-md text-text-secondary">
+              <input type="checkbox" checked class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+              Hybrid
+            </span>
+            <span class="font-mono text-mono-sm text-text-muted tabular-nums">418</span>
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2 font-body text-body-md text-text-secondary">
+              <input type="checkbox" class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+              Onsite
+            </span>
+            <span class="font-mono text-mono-sm text-text-muted tabular-nums">224</span>
+          </label>
+        </div>
+
+        <!-- Experience -->
+        <div class="flex flex-col gap-2.5 pt-4 border-t border-border-hairline">
+          <h3 class="font-label text-label-md text-text-primary" data-design-text-token="label-md">Experience Level</h3>
+          <label class="flex items-center gap-2 font-body text-body-md text-text-secondary cursor-pointer">
+            <input type="checkbox" class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+            Mid-Level (2–4 yrs)
+          </label>
+          <label class="flex items-center gap-2 font-body text-body-md text-text-secondary cursor-pointer">
+            <input type="checkbox" checked class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+            Senior (5–8 yrs)
+          </label>
+          <label class="flex items-center gap-2 font-body text-body-md text-text-secondary cursor-pointer">
+            <input type="checkbox" checked class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+            Staff / Principal
+          </label>
+        </div>
+
+        <!-- Salary Range -->
+        <div class="flex flex-col gap-2.5 pt-4 border-t border-border-hairline">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-md text-text-primary" data-design-text-token="label-md">Minimum Base</h3>
+            <span class="font-mono text-mono-sm text-cyan-deep tabular-nums">$150k+</span>
+          </div>
+          <input type="range" min="80" max="260" value="150" aria-label="Minimum base salary" class="w-full accent-electric-cyan cursor-pointer">
+          <div class="flex justify-between font-mono text-mono-sm text-text-muted tabular-nums">
+            <span>$80k</span>
+            <span>$260k+</span>
+          </div>
+        </div>
+
+        <!-- Department -->
+        <div class="flex flex-col gap-2.5 pt-4 border-t border-border-hairline">
+          <h3 class="font-label text-label-md text-text-primary" data-design-text-token="label-md">Department</h3>
+          <label class="flex items-center gap-2 font-body text-body-md text-text-secondary cursor-pointer">
+            <input type="checkbox" checked class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+            Engineering &amp; AI
+          </label>
+          <label class="flex items-center gap-2 font-body text-body-md text-text-secondary cursor-pointer">
+            <input type="checkbox" checked class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+            Product &amp; Design
+          </label>
+          <label class="flex items-center gap-2 font-body text-body-md text-text-secondary cursor-pointer">
+            <input type="checkbox" class="rounded border-border-strong text-cyan-deep focus:ring-electric-cyan">
+            Security &amp; Infra
+          </label>
+        </div>
+      </aside>
+
+      <!-- Rich Role Cards List -->
+      <section class="lg:col-span-9 flex flex-col gap-4" aria-label="Job listings">
+        <!-- Role Card 1 (Active / Highlighted) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-6 rounded-md bg-crisp-white border-2 border-electric-cyan flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded bg-midnight-navy text-electric-cyan font-mono text-mono-md flex items-center justify-center shrink-0">LL</div>
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Staff Product Designer, Design Systems</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">96% Match</span>
+                </div>
+                <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Linearity Labs • Remote (US/EU) • Full-time</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Bookmark role" onclick="toggleBookmark(this)" class="w-9 h-9 rounded bg-cool-mist border border-border-hairline text-cyan-deep hover:border-electric-cyan flex items-center justify-center shrink-0 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-md text-text-secondary max-w-prose" data-design-text-token="body-md">
+            Lead token architecture and multi-platform component governance across our AI workflow suite. Strong alignment with your design systems and Figma automation experience.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-border-hairline">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">$175k – $210k</span>
+              <span class="font-mono text-mono-sm text-text-muted tabular-nums" data-design-text-token="mono-sm">RP-8842 • 3h ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="openDrawer('Staff Product Designer, Design Systems', 'Linearity Labs', '96% Match', '$175k – $210k')" class="px-4 py-2 rounded bg-cool-mist border border-border-hairline hover:border-electric-cyan font-label text-label-md text-text-primary transition-colors duration-state-change cursor-pointer" data-design-text-token="label-md">View Details</button>
+              <button type="button" onclick="instantApply(this)" class="px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan hover:bg-cyan-tint font-label text-label-md transition-colors duration-state-change cursor-pointer" data-design-text-token="label-md">Instant Apply</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-6 rounded-md bg-crisp-white border border-border-hairline hover:border-border-strong transition-colors duration-state-change flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded bg-cool-mist border border-border-hairline text-text-primary font-mono text-mono-md flex items-center justify-center shrink-0">NR</div>
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Senior Backend Engineer, Telemetry</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">92% Match</span>
+                </div>
+                <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Northstar Robotics • Hybrid, Austin TX • Full-time</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Bookmark role" onclick="toggleBookmark(this)" class="w-9 h-9 rounded bg-crisp-white border border-border-hairline text-text-muted hover:text-text-primary flex items-center justify-center shrink-0 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md">bookmark_border</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-md text-text-secondary max-w-prose" data-design-text-token="body-md">
+            Architect low-latency Go ingestion pipelines and Kubernetes autoscaling for autonomous fleet diagnostics.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-border-hairline">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">$165k – $195k</span>
+              <span class="font-mono text-mono-sm text-text-muted tabular-nums" data-design-text-token="mono-sm">RP-8819 • 6h ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="openDrawer('Senior Backend Engineer, Telemetry', 'Northstar Robotics', '92% Match', '$165k – $195k')" class="px-4 py-2 rounded bg-cool-mist border border-border-hairline hover:border-electric-cyan font-label text-label-md text-text-primary transition-colors duration-state-change cursor-pointer" data-design-text-token="label-md">View Details</button>
+              <button type="button" onclick="instantApply(this)" class="px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy hover:bg-navy-elevated font-label text-label-md transition-colors duration-state-change cursor-pointer" data-design-text-token="label-md">Instant Apply</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-6 rounded-md bg-crisp-white border border-border-hairline hover:border-border-strong transition-colors duration-state-change flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded bg-cool-mist border border-border-hairline text-text-primary font-mono text-mono-md flex items-center justify-center shrink-0">KC</div>
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-title text-title-lg text-text-primary" data-design-text-token="title-lg">Applied AI Engineer, Evaluation</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">89% Match</span>
+                </div>
+                <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Kestrel Compute • Onsite, New York NY • Full-time</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Bookmark role" onclick="toggleBookmark(this)" class="w-9 h-9 rounded bg-crisp-white border border-border-hairline text-text-muted hover:text-text-primary flex items-center justify-center shrink-0 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md">bookmark_border</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-md text-text-secondary max-w-prose" data-design-text-token="body-md">
+            Build deterministic evaluation harnesses, rubric graders, and latency benchmarks for enterprise reasoning models.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-border-hairline">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">$190k – $235k</span>
+              <span class="font-mono text-mono-sm text-text-muted tabular-nums" data-design-text-token="mono-sm">RP-8790 • 1d ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="openDrawer('Applied AI Engineer, Evaluation', 'Kestrel Compute', '89% Match', '$190k – $235k')" class="px-4 py-2 rounded bg-cool-mist border border-border-hairline hover:border-electric-cyan font-label text-label-md text-text-primary transition-colors duration-state-change cursor-pointer" data-design-text-token="label-md">View Details</button>
+              <button type="button" onclick="instantApply(this)" class="px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy hover:bg-navy-elevated font-label text-label-md transition-colors duration-state-change cursor-pointer" data-design-text-token="label-md">Instant Apply</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Slide-over Job Detail Drawer (Visible by default to showcase Role Explorer detail flow, toggleable) -->
+  <aside id="job-drawer" aria-label="Role detail drawer" class="fixed top-16 right-0 bottom-0 w-full max-w-md bg-crisp-white border-l border-border-hairline z-20 flex flex-col justify-between overflow-y-auto">
+    <div class="p-6 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-border-hairline">
+        <div class="flex flex-col gap-1">
+          <span id="drawer-match" class="self-start px-2.5 py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums">96% Match</span>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-text-primary mt-1">Staff Product Designer, Design Systems</h2>
+          <p id="drawer-company" class="font-body text-body-md text-text-secondary">Linearity Labs • Remote (US/EU)</p>
+        </div>
+        <button type="button" aria-label="Close drawer" onclick="document.getElementById('job-drawer').hidden = true" class="w-9 h-9 rounded bg-cool-mist border border-border-hairline text-text-secondary hover:text-text-primary flex items-center justify-center shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3 rounded bg-cool-mist border border-border-hairline">
+          <span class="font-label text-label-sm text-text-muted block">Compensation</span>
+          <span id="drawer-salary" class="font-mono text-mono-md text-text-primary tabular-nums">$175k – $210k</span>
+        </div>
+        <div class="p-3 rounded bg-cool-mist border border-border-hairline">
+          <span class="font-label text-label-sm text-text-muted block">ATS Keyword Fit</span>
+          <span class="font-mono text-mono-md text-success tabular-nums">14 / 15 Skills</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-title text-title-md text-text-primary">Role Overview</h3>
+        <p class="font-body text-body-md text-text-secondary">
+          Own the end-to-end token architecture, accessibility standards, and component library powering Linearity's AI workspace across web and desktop.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-title text-title-md text-text-primary">Matched Qualifications</h3>
+        <ul class="flex flex-col gap-2 font-body text-body-md text-text-secondary">
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+            <span>6+ years scaling multi-brand design systems</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+            <span>Production Tailwind &amp; semantic token pipelines</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-title-md text-warning shrink-0">info</span>
+            <span>Recommended: Highlight WCAG 2.2 AA audit metrics</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="p-5 bg-cool-mist border-t border-border-hairline flex items-center gap-3">
+      <button type="button" onclick="instantApply(this)" class="flex-1 py-2.5 px-4 rounded bg-electric-cyan text-on-electric-cyan hover:bg-cyan-tint font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+        Instant Apply with RolePulse Profile
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    function toggleBookmark(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isFilled = icon.textContent.trim() === 'bookmark';
+      icon.textContent = isFilled ? 'bookmark_border' : 'bookmark';
+      icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+    }
+    function openDrawer(title, company, match, salary) {
+      document.getElementById('drawer-title').textContent = title;
+      document.getElementById('drawer-company').textContent = company;
+      document.getElementById('drawer-match').textContent = match;
+      document.getElementById('drawer-salary').textContent = salary;
+      document.getElementById('job-drawer').hidden = false;
+    }
+    function instantApply(btn) {
+      btn.textContent = 'Applied ✓';
+      btn.classList.remove('bg-electric-cyan', 'bg-midnight-navy', 'text-on-electric-cyan', 'text-on-midnight-navy');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+      btn.disabled = true;
+    }
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>

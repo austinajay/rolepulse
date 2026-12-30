@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RolePulse — AI-Powered Career &amp; Hiring Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-crisp-white text-text-primary font-body antialiased">
+
+  <!-- Top Landing Header -->
+  <header class="bg-midnight-navy text-on-midnight-navy border-b border-navy-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+      <a href="./index.html" class="flex items-center gap-3 shrink-0">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#151B2B" stroke="#293041"/>
+          <path d="M5 17H9.5L12.5 9L16.5 23L20.5 13L23 17H27" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-headline text-title-lg text-on-midnight-navy tracking-tight" data-design-text-token="title-lg">RolePulse</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+        <a href="./jobs.html" class="font-label text-label-lg text-navy-muted hover:text-on-midnight-navy transition-colors duration-state-change" data-design-text-token="label-lg">Role Explorer</a>
+        <a href="./workspace.html" class="font-label text-label-lg text-navy-muted hover:text-on-midnight-navy transition-colors duration-state-change" data-design-text-token="label-lg">Candidate Workspace</a>
+        <a href="./studio.html" class="font-label text-label-lg text-navy-muted hover:text-on-midnight-navy transition-colors duration-state-change" data-design-text-token="label-lg">AI Career Studio</a>
+        <a href="./recruiter.html" class="font-label text-label-lg text-navy-muted hover:text-on-midnight-navy transition-colors duration-state-change" data-design-text-token="label-lg">For Recruiters</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="./admin.html" class="px-3.5 py-2 rounded border border-navy-border text-navy-muted hover:text-on-midnight-navy hover:border-electric-cyan font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Admin Console</a>
+        <a href="./jobs.html" class="px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan hover:bg-cyan-tint font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Explore Roles</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Midnight Navy Hero Band -->
+    <section class="bg-midnight-navy text-on-midnight-navy border-b border-navy-border">
+      <div class="max-w-7xl mx-auto px-page-margin py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-navy-elevated border border-navy-border">
+            <span class="w-2 h-2 rounded-full bg-electric-cyan"></span>
+            <span class="font-mono text-mono-sm text-electric-cyan tabular-nums" data-design-text-token="mono-sm">ATS ENGINE v4.2 • LIVE MATCHING</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-midnight-navy text-balance" data-design-text-token="display-lg">
+            Precision role matching for candidates and hiring teams.
+          </h1>
+
+          <p class="font-body text-body-lg text-navy-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            Stop guessing how your resume scores. RolePulse benchmarks every application against real hiring rubrics, surfaces skill gaps, and connects verified talent directly with technical recruiters.
+          </p>
+
+          <!-- Live Role Search Bar -->
+          <form action="./jobs.html" class="p-2 rounded-md bg-navy-elevated border border-navy-border grid grid-cols-1 md:grid-cols-12 gap-2">
+            <div class="md:col-span-5 flex items-center gap-2.5 px-3 py-2.5 rounded bg-midnight-navy border border-navy-border">
+              <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">search</span>
+              <input type="text" aria-label="Role title or skills" placeholder="Role title, skill, or stack (e.g. Staff Go)" class="w-full bg-transparent border-0 p-0 text-on-midnight-navy placeholder:text-navy-muted font-body text-body-md focus:ring-0">
+            </div>
+            <div class="md:col-span-4 flex items-center gap-2.5 px-3 py-2.5 rounded bg-midnight-navy border border-navy-border">
+              <span class="material-symbols-outlined text-title-md text-navy-muted" aria-hidden="true">location_on</span>
+              <input type="text" aria-label="Location or work mode" placeholder="Remote, San Francisco, London" class="w-full bg-transparent border-0 p-0 text-on-midnight-navy placeholder:text-navy-muted font-body text-body-md focus:ring-0">
+            </div>
+            <div class="md:col-span-3">
+              <button
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="submit"
+                class="w-full h-full px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan hover:bg-cyan-tint font-label text-label-lg transition-colors duration-state-change cursor-pointer"
+              >
+                <span data-design-text-token="label-lg">Search Roles</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-label text-label-sm text-navy-muted" data-design-text-token="label-sm">Trending:</span>
+            <a href="./jobs.html" class="px-3 py-1 rounded-full bg-navy-elevated border border-navy-border text-on-midnight-navy hover:border-electric-cyan font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">AI Systems Engineer</a>
+            <a href="./jobs.html" class="px-3 py-1 rounded-full bg-navy-elevated border border-navy-border text-on-midnight-navy hover:border-electric-cyan font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Staff Product Designer</a>
+            <a href="./jobs.html" class="px-3 py-1 rounded-full bg-navy-elevated border border-navy-border text-on-midnight-navy hover:border-electric-cyan font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Principal Security</a>
+          </div>
+        </div>
+
+        <!-- Hero Live Telemetry Card -->
+        <div class="lg:col-span-4">
+          <div class="p-6 rounded-lg bg-navy-elevated border border-navy-border flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-navy-muted" data-design-text-token="label-md">LIVE ATS BENCHMARK</span>
+              <span class="px-2.5 py-1 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">94% Match</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="font-title text-title-md text-on-midnight-navy" data-design-text-token="title-md">Senior Distributed Systems</p>
+              <p class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">Vektor Cloud • Remote (US/CA)</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-mono text-mono-sm text-navy-muted tabular-nums">
+                  <span>Keyword Alignment</span>
+                  <span class="text-electric-cyan">96%</span>
+                </div>
+                <div class="h-2 rounded-full bg-midnight-navy overflow-hidden">
+                  <div class="h-full w-11/12 rounded-full bg-electric-cyan"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-mono text-mono-sm text-navy-muted tabular-nums">
+                  <span>Quantified Impact</span>
+                  <span class="text-emerald">89%</span>
+                </div>
+                <div class="h-2 rounded-full bg-midnight-navy overflow-hidden">
+                  <div class="h-full w-10/12 rounded-full bg-emerald"></div>
+                </div>
+              </div>
+            </div>
+            <a href="./studio.html" class="w-full py-2.5 px-4 rounded bg-midnight-navy border border-navy-border hover:border-electric-cyan text-center font-label text-label-md text-on-midnight-navy transition-colors duration-state-change" data-design-text-token="label-md">
+              Run Free Resume Scan
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Metrics Strip -->
+    <section class="bg-cool-mist border-b border-border-hairline">
+      <div class="max-w-7xl mx-auto px-page-margin py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-lg text-text-primary tabular-nums" data-design-text-token="mono-lg">18,420+</span>
+          <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Verified open roles</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-lg text-cyan-deep tabular-nums" data-design-text-token="mono-lg">93.2%</span>
+          <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">ATS parsing accuracy</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-lg text-text-primary tabular-nums" data-design-text-token="mono-lg">1,410</span>
+          <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Engineering &amp; product teams</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-lg text-success tabular-nums" data-design-text-token="mono-lg">4.6 Days</span>
+          <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Median first recruiter reply</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Roles Grid -->
+    <section class="max-w-7xl mx-auto px-page-margin py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Featured roles matched to your profile</h2>
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Transparent compensation bands and live ATS compatibility scores.</p>
+        </div>
+        <a href="./jobs.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-cyan-deep hover:text-text-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+          <span>View all 1,284 roles</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Role Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Staff Product Designer</h3>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Linearity Labs • Remote (US/EU)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums shrink-0" data-design-text-token="mono-sm">96% Match</span>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-cool-mist text-text-secondary font-label text-label-sm" data-design-text-token="label-sm">Design Systems</span>
+              <span class="px-2.5 py-1 rounded bg-cool-mist text-text-secondary font-label text-label-sm" data-design-text-token="label-sm">Figma</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between pt-3 border-t border-border-hairline gap-3">
+            <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">$175k – $210k</span>
+            <a href="./jobs.html" class="px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy hover:bg-navy-elevated font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Inspect Role</a>
+          </footer>
+        </article>
+
+        <!-- Role Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Senior Backend Engineer</h3>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Northstar Robotics • Hybrid, Austin</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums shrink-0" data-design-text-token="mono-sm">92% Match</span>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-cool-mist text-text-secondary font-label text-label-sm" data-design-text-token="label-sm">Go</span>
+              <span class="px-2.5 py-1 rounded bg-cool-mist text-text-secondary font-label text-label-sm" data-design-text-token="label-sm">Kubernetes</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between pt-3 border-t border-border-hairline gap-3">
+            <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">$165k – $195k</span>
+            <a href="./jobs.html" class="px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy hover:bg-navy-elevated font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Inspect Role</a>
+          </footer>
+        </article>
+
+        <!-- Role Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-6 rounded-md bg-crisp-white border border-border-hairline flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Applied AI Engineer</h3>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Kestrel Compute • Onsite, NYC</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-mono-sm tabular-nums shrink-0" data-design-text-token="mono-sm">89% Match</span>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-cool-mist text-text-secondary font-label text-label-sm" data-design-text-token="label-sm">Python</span>
+              <span class="px-2.5 py-1 rounded bg-cool-mist text-text-secondary font-label text-label-sm" data-design-text-token="label-sm">LLM Evals</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between pt-3 border-t border-border-hairline gap-3">
+            <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">$190k – $235k</span>
+            <a href="./jobs.html" class="px-4 py-2 rounded bg-midnight-navy text-on-midnight-navy hover:bg-navy-elevated font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Inspect Role</a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI Career Studio Showcase -->
+    <section class="bg-cool-mist border-t border-border-hairline">
+      <div class="max-w-7xl mx-auto px-page-margin py-12">
+        <div class="flex flex-col gap-1 mb-8">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">AI Career Studio</h2>
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Four diagnostic tools built to sharpen every application before you hit send.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <a href="./studio.html" class="h-full p-6 rounded-md bg-crisp-white border border-border-hairline hover:border-electric-cyan transition-colors duration-state-change flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-cyan-tint text-on-cyan-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+              </div>
+              <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Resume ATS Analyzer</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Score keyword density, measurable impact, and formatting clarity.</p>
+            </div>
+            <span class="font-label text-label-md text-cyan-deep" data-design-text-token="label-md">Open Analyzer →</span>
+          </a>
+
+          <a href="./studio.html" class="h-full p-6 rounded-md bg-crisp-white border border-border-hairline hover:border-electric-cyan transition-colors duration-state-change flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-cyan-tint text-on-cyan-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">route</span>
+              </div>
+              <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Skill Gap Roadmap</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Pinpoint missing competencies for your target seniority band.</p>
+            </div>
+            <span class="font-label text-label-md text-cyan-deep" data-design-text-token="label-md">View Roadmap →</span>
+          </a>
+
+          <a href="./studio.html" class="h-full p-6 rounded-md bg-crisp-white border border-border-hairline hover:border-electric-cyan transition-colors duration-state-change flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-cyan-tint text-on-cyan-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_document</span>
+              </div>
+              <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Cover Letter Generator</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Draft concise, evidence-backed notes tailored to each hiring manager.</p>
+            </div>
+            <span class="font-label text-label-md text-cyan-deep" data-design-text-token="label-md">Draft Letter →</span>
+          </a>
+
+          <a href="./studio.html" class="h-full p-6 rounded-md bg-crisp-white border border-border-hairline hover:border-electric-cyan transition-colors duration-state-change flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-cyan-tint text-on-cyan-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+              </div>
+              <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Interview Question Prep</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Practice role-specific system design and behavioral prompts.</p>
+            </div>
+            <span class="font-label text-label-md text-cyan-deep" data-design-text-token="label-md">Start Prep →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Midnight Navy Footer -->
+  <footer class="bg-midnight-navy text-on-midnight-navy border-t border-navy-border">
+    <div class="max-w-7xl mx-auto px-page-margin py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#151B2B" stroke="#293041"/>
+          <path d="M5 17H9.5L12.5 9L16.5 23L20.5 13L23 17H27" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-headline text-title-md text-on-midnight-navy" data-design-text-token="title-md">RolePulse</span>
+        <span class="font-mono text-mono-sm text-navy-muted" data-design-text-token="mono-sm">© 2026 RolePulse Inc.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 font-body text-body-sm text-navy-muted">
+        <a href="./jobs.html" class="hover:text-on-midnight-navy">Role Explorer</a>
+        <a href="./workspace.html" class="hover:text-on-midnight-navy">Candidate Workspace</a>
+        <a href="./recruiter.html" class="hover:text-on-midnight-navy">Recruiter Command</a>
+        <a href="./admin.html" class="hover:text-on-midnight-navy">Admin Console</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
